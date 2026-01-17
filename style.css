@@ -1,0 +1,138 @@
+h1 {
+    color: blue;
+    text-align: center;
+}
+
+body {
+    font-family: Arial;
+    width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+}
+
+.avatar {
+    width: 150px;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto;
+}
+
+/* 定义黑夜模式下的样式 */
+.dark-mode {
+    background-color: #333;
+    color: white;
+}
+
+/* 1. 针对头部容器的样式 */
+.profile-header {
+    display: flex;
+    /* 核心：开启弹性布局 */
+    align-items: center;
+    /* 垂直方向：居中对齐 (不用再纠结 line-height 了) */
+    justify-content: center;
+    /* 水平方向：居中对齐 */
+    gap: 20px;
+    /* 间距：控制头像和文字之间的距离 */
+
+    margin-bottom: 30px;
+    /* 底部留点空隙，和下面的内容分开 */
+}
+
+/* 2. 稍微调整一下文字样式，让它更好看 */
+.name {
+    margin: 0;
+    /* 去掉 h1 默认的大边距 */
+    font-size: 24px;
+}
+
+.job-title {
+    margin: 5px 0 0 0;
+    /* 微调间距 */
+    color: #666;
+    /* 灰色字显得专业 */
+    font-size: 16px;
+}
+
+/* 3. 头像样式微调 (确保去掉之前的 display: block 和 margin: auto) */
+.avatar {
+    width: 100px;
+    /*稍微改小一点，像个名片*/
+    height: 100px;
+    /* 确保是正方形 */
+    border-radius: 50%;
+    /* 之前的 margin: 0 auto 可以删掉了，因为现在由父容器 flex 控制位置 */
+}
+
+/* 1. 网格容器 */
+.resume-grid {
+    display: grid;
+    /* 开启网格布局 */
+
+    /* 核心属性：定义列 */
+    /* 1fr 1fr 代表：两列，每列占用 1 个份数 (Fraction)，即各占 50% */
+    grid-template-columns: 1fr 1fr;
+
+    /* 网格之间的间距 */
+    gap: 20px;
+}
+
+.dark-mode .job-title {
+    color: #aaa;
+    /* 黑夜模式下，副标题变浅灰 */
+}
+
+/* 2. 卡片样式 (为了好看，加点边框和阴影) */
+.card {
+    border: 1px solid #eee;
+    padding: 20px;
+    border-radius: 8px;
+    /* 圆角 */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    /* 淡淡的阴影，增加立体感 */
+}
+
+/* 3. 让链接看起来像个按钮 (选修优化) */
+.btn-link {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    /* 去掉下划线 */
+    border-radius: 4px;
+}
+
+.btn-link:hover {
+    background-color: #0056b3;
+    /* 鼠标悬停变深色 */
+}
+
+/* 4. 黑夜模式适配 */
+.dark-mode .card {
+    border-color: #444;
+    background-color: #444;
+    /* 卡片背景变深 */
+}
+
+/* 当屏幕宽度小于 600px 时应用以下规则 */
+@media (max-width: 600px) {
+    
+    .resume-grid {
+        /* 强制变回一列 */
+        grid-template-columns: 1fr; 
+    }
+
+    body {
+        /* 手机上不需要固定宽度，占满屏幕即可 */
+        width: auto;
+        margin: 10px;
+    }
+    
+    .profile-header {
+        /* 手机上头像和名字改成上下排列 */
+        flex-direction: column; 
+        text-align: center;
+    }
+}

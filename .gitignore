@@ -1,0 +1,11 @@
+# 忽略系统文件
+.DS_Store
+Thumbs.db
+
+# 忽略 TypeScript 生成的声明文件 (如果不想要)
+*.d.ts
+*.d.ts.map
+
+# 注意：因为我们要用 GitHub Pages 的“最简模式”，
+# 我们这次【需要】保留 script.js 和 script.js.map，
+# 这样 GitHub 拿到代码就能直接运行，不需要云端编译。
